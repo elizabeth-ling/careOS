@@ -25,20 +25,6 @@ The risk score is always computed by `packages/shared/risk.ts`, never by the LLM
 
 Every response is reviewed and sent by a nurse. AI-generated summaries are labelled "AI summary · verify against transcript"; care summaries distinguish nurse-verified information from family reports.
 
-## What's real
-
-| Area | Implementation |
-|---|---|
-| API, Postgres database, migrations and seed | Working |
-| Nurse triage and family check-in flows | Working prototype |
-| Domain extraction and risk score | Deterministic simulated extraction by default; risk is always rule-based |
-| Speech transcription and Claude extraction | Optional server-side providers; credentials are not sent to the browser |
-| Demo reset and simulated check-ins | Available when `DEMO_MODE=true` |
-| Patients, caregivers, nurses and check-in history | Synthetic demo data only |
-| Hosting | Deployment instructions below; hosting is not configured by this repository |
-
-Hackathon prototype, not a medical device. Risk scores are for nurse triage support and are not diagnoses or clinical recommendations. A real launch needs clinical validation, PHIPA compliance, Canadian data residency, consent flows (including substitute decision-makers), and audit logging.
-
 ## Getting started
 
 Needs Node 20.19+ and Docker.
